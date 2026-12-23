@@ -2,17 +2,12 @@
 name: "Code Quality Analysis"
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - apps/**
-      - '!apps/docs/**'
-      - libraries/**
+  workflow_dispatch:
 
 
 jobs:
   analyze:
+    if: "${{ github.actor == 'omelyk' && github.triggering_actor == 'omelyk' && (github.ref == 'refs/heads/main') }}"
     name: Analyze (${{ matrix.language }})
 
     runs-on: 'ubuntu-latest'

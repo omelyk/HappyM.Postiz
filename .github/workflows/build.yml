@@ -2,12 +2,12 @@
 name: Build
 
 on:
-  push:
-  merge_group:
-  pull_request:
+  workflow_dispatch:
+
 
 jobs:
   build:
+    if: "${{ github.actor == 'omelyk' && github.triggering_actor == 'omelyk' }}"
     runs-on: ubuntu-latest
     
 

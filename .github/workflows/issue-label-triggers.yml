@@ -1,13 +1,11 @@
 ---
 name: Issue Label Triggers
 on:
-  issues:
-    types:
-      - labeled
+  workflow_dispatch:
 
 jobs:
   closed-public-website:
-    if: github.event.label.name == 'trigger-public-website'
+    if: "${{ github.actor == 'omelyk' && github.triggering_actor == 'omelyk' && github.event_name != 'workflow_dispatch' && (github.event.label.name == 'trigger-public-website') }}"
     runs-on: ubuntu-latest
     permissions:
       issues: write
